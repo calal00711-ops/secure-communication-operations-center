@@ -1,84 +1,130 @@
-# secure-communication-operations-center
-Python-based authentication and authorization system that models users, security clearances, asset inventories, and access control decisions.
+# Secure Communication Operation Center
 
-Secure Communication Operations Center
-Overview
-The Secure Communication Operations Center is a Python-based security project that demonstrates authentication, authorization, security clearance validation, and asset inventory management.
+# Start
 
-The project simulates how users with different security clearances gain access to classified assets.
+username = input("What is your username: ")
+password = input("Enter password: ")
+clearance = ""
 
-Features
-User Authentication
-User Database
-Security Clearance Validation
-Asset Inventory Management
-Steward Assignment
-Access Control Decisions
-Security Reporting
-User Clearances
-Top Secret
-Access:
+# Users
 
-Top Secret Assets
-Secret Assets
-Confidential Assets
-Secret
-Access:
+admin_user = {
+    "username": "Admin",
+    "password": "Admin123",
+    "clearance": "Top Secret"
+}
 
-Secret Assets
-Confidential Assets
-Confidential
-Access:
+analyst_user = {
+    "username": "Analyst",
+    "password": "Analyst123",
+    "clearance": "Secret"
+}
 
-Confidential Assets Only
-Asset Inventory
-Example Assets:
+engineer_user = {
+    "username": "Engineer",
+    "password": "Engineer123",
+    "clearance": "Confidential"
+}
 
-Server1
-Router1
-Workstation1
-Each asset contains:
+# User Database
 
-Hostname
-IP Address
-Classification Level
-Assigned Steward
-Technologies Used
-Python
-Dictionaries
-Lists
-Loops
-Conditional Logic
-Project Workflow
-User Login
+user_database = [
+    admin_user,
+    analyst_user,
+    engineer_user
+]
 
-↓
+# Authentication
 
-Authentication
+for user in user_database:
 
-↓
+    if username == user["username"]:
 
-Clearance Retrieval
+        if password == user["password"]:
 
-↓
+            print("Authentication Successful")
 
-Asset Inventory Review
+            clearance = user["clearance"]
 
-↓
+            print("Clearance Level:", clearance)
+            print("\nAsset Inventory")
 
-Access Authorization
+            break
 
-↓
+        else:
 
-Security Report
+            print("Authentication Failed")
+            break
 
-Future Improvements
-Version 2 Goals
+# Create Asset Records
 
-Communication Logging
-Asset Auditing
-SHA256 Password Hashing
-Network Classification
-Asset Search Functions
-List Comprehension Reporting
-Nested Loop Asset Reviews
+server = {
+    "hostname": "Server1",
+    "ip_addr": "192.168.1.10",
+    "level": "Top Secret",
+    "steward": "Admin"
+}
+
+router = {
+    "hostname": "Router1",
+    "ip_addr": "192.168.1.1",
+    "level": "Secret",
+    "steward": "Analyst"
+}
+
+workstation = {
+    "hostname": "Workstation1",
+    "ip_addr": "192.168.1.50",
+    "level": "Confidential",
+    "steward": "Engineer"
+}
+
+# Asset Inventory
+
+asset_inv = [
+    server,
+    router,
+    workstation
+]
+
+# Asset Review
+granted = 0 
+denied = 0 
+
+for asset in asset_inv:
+
+    if clearance == "Top Secret":
+        print("Access Granted")
+        granted += 1
+    elif clearance == "Secret":
+        if asset["level"] == "Secret":
+            print("Access Granted")
+            granted += 1
+        elif asset["level"] == "Confidential":
+            print("Access Granted")
+            granted += 1 
+        else:
+            print("Access Denied")
+            denied += 1
+    elif clearance == "Confidential":
+        if asset["level"] == "Confidential":
+            print("Access Granted")
+            granted += 1
+        else:
+            print("Access Denied")
+            denied += 1
+    
+    
+    print(f"Hostname: {asset['hostname']}")
+    print(f"Level: {asset['level']}")
+    print(f"Steward: {asset['steward']}")
+    print('Granted',granted)
+    print('Denied', denied)
+
+    print("\nSecurity Report")
+
+print("Username:", username)
+print("Clearance:", clearance)
+
+print("Authorized Assets:", granted)
+print("Denied Assets:", denied)
